@@ -1,5 +1,5 @@
 "use client";
-
+import Backend_test from '@/app/backend_test/page';
 import { useState, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
@@ -182,6 +182,8 @@ export const Footer = () => {
           </motion.div>
         )}
       </AnimatePresence>
+
+      <Backend_test />
     </footer>
   );
 };
