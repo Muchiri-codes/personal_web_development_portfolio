@@ -2,7 +2,6 @@
 
 import { useRef, useState, useTransition } from 'react';
 import { motion } from 'framer-motion';
-import { handleFormSubmission } from '@/action/contact';
 import { Mail, MapPin } from 'lucide-react';
 import { SuccessRibbon } from './ui/successRibbon';
 import { SiGithub, SiWhatsapp, SiGmail } from 'react-icons/si';
@@ -14,21 +13,7 @@ const Contact = () => {
   const [isPending, startTransition] = useTransition();
 
   const handleSubmit = async (formData: FormData) => {
-    startTransition(async () => {
-      try {
-        const result = await handleFormSubmission(formData);
-        if (result && result.success) {
-          setShowRibbon(true);
-          formRef.current?.reset();
-          setTimeout(() => setShowRibbon(false), 5000);
-        } else {
-          alert("Something went wrong, please try again.");
-        }
-      } catch (error) {
-        console.error("Submission error:", error);
-        alert("Something went wrong, please try again.");
-      }
-    });
+   console.log("This is supposed rto handle form data")
   };
 
   return (

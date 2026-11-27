@@ -5,8 +5,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Github, Linkedin, Twitter, ArrowUp, Mail } from 'lucide-react';
-import { joinWaitlist } from '@/action/join';
-
 export const Footer = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
@@ -18,27 +16,27 @@ export const Footer = () => {
     setTimeout(() => setPopup(null), 3500);
   };
 
-  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
-    e.preventDefault();
+  // const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+  //   e.preventDefault();
 
-    const formData = new FormData();
-    formData.append('name', name);
-    formData.append('email', email);
+  //   const formData = new FormData();
+  //   formData.append('name', name);
+  //   formData.append('email', email);
 
-    const result = await joinWaitlist(formData);
+  //   const result = await joinWaitlist(formData);
 
-    if (result.success) {
-      showPopup('success', "You're in! Thanks for joining.");
-      setName('');
-      setEmail('');
-    } else {
-      const msg =
-        typeof result.error === 'string'
-          ? result.error
-          : 'Please check your details and try again.';
-      showPopup('error', msg);
-    }
-  };
+  //   if (result.success) {
+  //     showPopup('success', "You're in! Thanks for joining.");
+  //     setName('');
+  //     setEmail('');
+  //   } else {
+  //     const msg =
+  //       typeof result.error === 'string'
+  //         ? result.error
+  //         : 'Please check your details and try again.';
+  //     showPopup('error', msg);
+  //   }
+  // };
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -63,7 +61,7 @@ export const Footer = () => {
               </h2>
               <form
                 ref={formRef}
-                onSubmit={onSubmit}
+                 //submit function
                 className="px-5 py-2 md:p-7 flex-1 ml-2 rounded-[2.5rem] bg-white/5 border border-white/5 backdrop-blur-sm space-y-5 max-w-md mx-auto"
               >
                 <input

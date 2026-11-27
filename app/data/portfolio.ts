@@ -123,13 +123,6 @@ export const SERVICES_LIST = [
     ]
   },
   {
-    slug: "systems_design",
-    title: "Design Systems", desc: "Modular component libraries for brand consistency.", focus_area: "content placement, ease of use by clients, accessibility", deliverable: "proffesional designs that are not only appealing but also easy to use.", category: "Design", img: "/optimized/system_design.mp4",
-    gallery: [
-      'https://raw.githubusercontent.com/Muchiri-codes/my-site-assets/main/system_design.mp4'
-    ]
-  },
-  {
     slug: "responsive",
     title: "Responsive Layouts", desc: "Flawless experiences across mobile, tablet, and desktop.", focus_area: "scales, fonts, screen sizes.", deliverable: "Apps that suit all types of screen sizes such as laptops, monitors, mobile phones, tablets etc. ", category: "Design", img: "/optimized/responsive_layout.mp4", img2: "/responsive_layout_2.webp",
     gallery: [
@@ -145,13 +138,6 @@ export const SERVICES_LIST = [
     gallery: [
       '/visual_branding.webp ',
       '/visual_branding_2.webp'
-    ]
-  },
-  {
-    slug: "motion_graphics",
-    title: "Motion Graphics", desc: "Bringing static designs to life with smooth animations. Away from the boring static apps, active graphics are not only eye appealing but also an enhancement of the marketability of your business.", focus_area: "scale, animation and screen sizes.", deliverable: "visually appealing animated graphics that altogether hold the client in yoour website long enough to see what your business has to offer", category: "Graphics", img: "/optimized/motion_graphics.mp4",
-    gallery: [
-      '/optimized/motion_graphics.mp4'
     ]
   },
   {
