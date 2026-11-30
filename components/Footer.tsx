@@ -12,7 +12,7 @@ import {
   Mail,
 } from "lucide-react";
 
-type FormSubmitHandler = NonNullable<
+export type FormSubmitHandler = NonNullable<
   React.ComponentProps<"form">["onSubmit"]
 >;
 

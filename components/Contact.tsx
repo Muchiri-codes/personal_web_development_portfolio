@@ -1,19 +1,59 @@
 "use client";
 
-import { useRef, useState, useTransition } from 'react';
+import { useEffect, useRef, useState, useTransition } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, MapPin } from 'lucide-react';
 import { SuccessRibbon } from './ui/successRibbon';
 import { SiGithub, SiWhatsapp, SiGmail } from 'react-icons/si';
 import { FiLinkedin } from 'react-icons/fi';
 
+
+type FormSubmitHandler = NonNullable<React.ComponentProps<"form">["onSubmit"]>
+
 const Contact = () => {
   const formRef = useRef<HTMLFormElement>(null);
   const [showRibbon, setShowRibbon] = useState(false);
-  const [isPending, startTransition] = useTransition();
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState('');
+  const [message, setMessage] = useState('');
+  const [loading, setLoading] = useState(false)
 
-  const handleSubmit = async (formData: FormData) => {
-   console.log("This is supposed rto handle form data")
+
+  const handleSubmit: FormSubmitHandler = async (event) => {
+    console.log("EVENT", event)
+    event.preventDefault()
+    setLoading(true)
+    try {
+      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/requests`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            name, email, subject, message
+          }),
+        }
+      )
+      const data = await response.json();
+      if (!response.ok) {
+        throw new Error(typeof data.detail === 'string' ? data.detail : 'Message not sent, kindly try again');
+      }
+      setName('');
+      setEmail('');
+      setSubject('');
+      setMessage('');
+
+      setShowRibbon(true);
+      setTimeout(() => {
+        setShowRibbon(false);
+      }, 4000);
+    } catch (error) {
+      console.log(error);
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -23,8 +63,10 @@ const Contact = () => {
     >
       <SuccessRibbon
         show={showRibbon}
-        message="Message received — I'll talk to you shortly!"
-        onClose={() => setShowRibbon(false)}
+        message="Message sent — I'll talk to you shortly!"
+        onClose={() => {
+          setShowRibbon(false);
+        }}
       />
       <div className="absolute inset-0 bg-slate-950/70" />
 
@@ -94,15 +136,16 @@ const Contact = () => {
             <div className="lg:col-span-7">
               <form
                 ref={formRef}
-                action={handleSubmit}
+                onSubmit={handleSubmit}
                 className="p-4 md:p-8 rounded-[2.5rem] bg-white/10 border border-white/20 backdrop-blur-xl shadow-2xl space-y-6"
               >
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <div className="space-y-2">
                     <label className="text-xs font-bold text-gray-300 uppercase ml-1">Name</label>
                     <input
-                      name="name"
                       type="text"
+                      value={name}
+                      onChange={(e) => setName(e.target.value)}
                       placeholder="your name here..."
                       required
                       className="w-full bg-white/10 border border-white/20 rounded-2xl px-6 py-4 text-white placeholder:text-gray-400 focus:outline-none focus:border-emerald-500/50 transition-all backdrop-blur-sm"
@@ -111,8 +154,9 @@ const Contact = () => {
                   <div className="space-y-2">
                     <label className="text-xs font-bold text-gray-300 uppercase ml-1">Email</label>
                     <input
-                      name="email"
+                      value={email}
                       type="email"
+                      onChange={(e) => setEmail(e.target.value)}
                       required
                       placeholder="john@example.com"
                       className="w-full bg-white/10 border border-white/20 rounded-2xl px-6 py-4 text-white placeholder:text-gray-400 focus:outline-none focus:border-emerald-500/50 transition-all backdrop-blur-sm"
@@ -123,8 +167,9 @@ const Contact = () => {
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-gray-300 uppercase ml-1">Subject</label>
                   <input
-                    name="subject"
+                    value={subject}
                     type="text"
+                    onChange={(e) => setSubject(e.target.value)}
                     required
                     placeholder="Project Inquiry"
                     className="w-full bg-white/10 border border-white/20 rounded-2xl px-6 py-4 text-white placeholder:text-gray-400 focus:outline-none focus:border-emerald-500/50 transition-all backdrop-blur-sm"
@@ -134,7 +179,8 @@ const Contact = () => {
                 <div className="space-y-2">
                   <label className="text-xs font-bold text-gray-300 uppercase ml-1">Message</label>
                   <textarea
-                    name="message"
+                    value={message}
+                    onChange={(e) => setMessage(e.target.value)}
                     rows={5}
                     required
                     placeholder="Tell me about your project..."
@@ -144,10 +190,10 @@ const Contact = () => {
 
                 <button
                   type="submit"
-                  disabled={isPending}
+                  disabled={loading}
                   className="w-full group bg-emerald-500 hover:bg-emerald-400 disabled:opacity-50 text-black font-bold py-5 rounded-2xl transition-all flex items-center justify-center space-x-2 active:scale-[0.98]"
                 >
-                  <span>{isPending ? 'Sending...' : 'Send Message'}</span>
+                  <span>{loading ? 'Sending...' : 'Send Message'}</span>
                 </button>
               </form>
             </div>
