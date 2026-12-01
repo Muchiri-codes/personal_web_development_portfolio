@@ -24,7 +24,6 @@ export const Footer = () => {
   const [message, setMessage] = useState("");
   const [loading, setLoading] = useState(false);
 
-//NonNullable prevents undefined and null from the onSubmit prop
 const handleRegister: FormSubmitHandler = async(event) =>{
   // console.log(event)
   event.preventDefault()

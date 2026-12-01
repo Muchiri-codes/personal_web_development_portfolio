@@ -17,13 +17,15 @@ const Contact = () => {
   const [email, setEmail] = useState('');
   const [subject, setSubject] = useState('');
   const [message, setMessage] = useState('');
-  const [loading, setLoading] = useState(false)
+  const [loading, setLoading] = useState(false);
+  const [errorMessage, setErrorMessage] = useState('');
 
 
   const handleSubmit: FormSubmitHandler = async (event) => {
     console.log("EVENT", event)
     event.preventDefault()
     setLoading(true)
+    setErrorMessage("");
     try {
       const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/requests`,
         {
@@ -50,7 +52,12 @@ const Contact = () => {
         setShowRibbon(false);
       }, 4000);
     } catch (error) {
-      console.log(error);
+      console.error("Requests form server:", error);
+
+      setErrorMessage("Something went wrong. Please try again");
+      setTimeout(() => {
+        setErrorMessage("");
+      }, 4000)
     } finally {
       setLoading(false);
     }
@@ -68,6 +75,30 @@ const Contact = () => {
           setShowRibbon(false);
         }}
       />
+      {errorMessage && (
+        <div className="fixed top-6 left-1/2 z-100 w-[90%] max-w-md -translate-x-1/2">
+          <motion.div
+            initial={{ opacity: 0, y: -20 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -20 }}
+            className="flex items-center gap-3 rounded-2xl border border-red-200 bg-white/95 px-5 py-4 shadow-xl backdrop-blur-md"
+          >
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-red-100 text-red-600">
+              <span className="text-xl">!</span>
+            </div>
+
+            <div>
+              <p className="font-semibold text-gray-900">
+                Message not sent
+              </p>
+              <p className="text-sm text-gray-600">
+                {errorMessage}
+              </p>
+            </div>
+          </motion.div>
+        </div>
+      )}
+
       <div className="absolute inset-0 bg-slate-950/70" />
 
       <motion.section

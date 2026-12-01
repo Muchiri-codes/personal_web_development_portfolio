@@ -4,10 +4,10 @@ export default function Dashboard() {
       <div className="mx-auto max-w-7xl px-6 py-10">
         <header className="mb-8">
           <h1 className="text-3xl font-bold text-gray-900">
-            DASHBOARD
+            JOHN'S DASHBOARD
           </h1>
           <p className="mt-2 text-gay-500">
-            Welcome to your dashboard
+            Projects Tracking Dashboard
           </p>
           <section>
             <h2 className="mb-4 text-xl font-semibold"> Overview</h2>
