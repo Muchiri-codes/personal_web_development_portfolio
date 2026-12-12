@@ -21,47 +21,54 @@ const Contact = () => {
   const [errorMessage, setErrorMessage] = useState('');
 
 
-  const handleSubmit: FormSubmitHandler = async (event) => {
-    console.log("EVENT", event)
+    const handleSubmit: FormSubmitHandler = async (event) => {
     event.preventDefault()
     setLoading(true)
     setErrorMessage("");
+
+    console.log("API URL is:", process.env.NEXT_PUBLIC_API_URL);
+
     try {
-      const response = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/v1/requests`,
-        {
-          method: "POST",
-          headers: {
-            "Content-Type": "application/json"
-          },
-          body: JSON.stringify({
-            name, email, subject, message
-          }),
-        }
-      )
+      const apiUrl = process.env.NEXT_PUBLIC_API_URL;
+      if (!apiUrl) {
+        throw new Error("API URL is not configured. Check environment variables.");
+      }
+
+      const response = await fetch(`${apiUrl}/api/v1/requests`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ name, email, subject, message }),
+      });
+
+      const contentType = response.headers.get("content-type");
+      if (!contentType || !contentType.includes("application/json")) {
+        throw new Error("Server returned an invalid response (likely waking up or crashed).");
+      }
 
       const data = await response.json();
-      console.log("STATUS:", response.status);
-      console.log("RESPONSE DATA:", data);
 
       if (!response.ok) {
         throw new Error(typeof data.detail === 'string' ? data.detail : 'Message not sent, kindly try again');
       }
+
+      // Reset form on success
       setName('');
       setEmail('');
       setSubject('');
       setMessage('');
-
       setShowRibbon(true);
-      setTimeout(() => {
-        setShowRibbon(false);
-      }, 4000);
-    } catch (error) {
-      console.error("Requests form server:", error);
+      setTimeout(() => setShowRibbon(false), 4000);
 
-      setErrorMessage("Something went wrong. Please try again");
-      setTimeout(() => {
-        setErrorMessage("");
-      }, 4000)
+    } catch (error) {
+      console.error("Request to server failed:", error);
+      
+      // Show the actual error message to help you debug
+      const message = error instanceof Error ? error.message : "Something went wrong. Please try again.";
+      setErrorMessage(message);
+      
+      setTimeout(() => setErrorMessage(""), 6000);
     } finally {
       setLoading(false);
     }
