@@ -38,7 +38,11 @@ const Contact = () => {
           }),
         }
       )
+
       const data = await response.json();
+      console.log("STATUS:", response.status);
+      console.log("RESPONSE DATA:", data);
+
       if (!response.ok) {
         throw new Error(typeof data.detail === 'string' ? data.detail : 'Message not sent, kindly try again');
       }

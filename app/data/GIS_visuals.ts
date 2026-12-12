@@ -19,9 +19,4 @@ export const maps = [
     description: "Shows the multi-purpose land utilization and the size of every utility",
     image: "https://raw.githubusercontent.com/Muchiri-codes/my-site-assets/main/LULC.webp",
   },
-  {
-    title: "Population Density",
-    description: "Shows the spatial distribution of people in a given locality. Usually as people per given area size",
-    image: "https://raw.githubusercontent.com/Muchiri-codes/my-site-assets/main/population.png",
-  },
 ];
